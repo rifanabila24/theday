@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Special Day🤍🤍</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff7fb;
+      --bg2:#fffaf6;
+      --accent:#ff7fbf;
+      --gold:#cfa04a;
+      --text:#42303a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);display:flex;justify-content:center;align-items:center;padding:18px;
+    }
+    .wrap{
+      width:100%;max-width:980px;background:rgba(255,255,255,0.95);border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(255,127,191,0.12);position:relative;overflow:hidden;
+    }
+    h1{font-family:'Dancing Script',cursive;color:var(--accent);font-size:48px;margin:4px 0}
+    .subtitle{color:#7a5467;font-weight:600}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .controls{display:flex;gap:10px}
+    .btn{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(255,127,191,0.18)}
+    .btn.gold{background:linear-gradient(90deg,var(--gold),#ffd87a);color:#4a2f10}
+    main{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px;align-items:start}
+    .card{background:linear-gradient(180deg,#fff,#fffaf8);padding:14px;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,0.04)}
+    .timer{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .box{min-width:90px;text-align:center;padding:10px;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(255,127,191,0.06);border:1px solid rgba(255,127,191,0.04)}
+    .box .num{font-weight:700;color:var(--accent);font-size:18px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:12px;cursor:pointer;transition:transform .15s}
+    .gallery img:hover{transform:scale(1.03)}
+    .message{margin-top:16px;padding:14px;border-radius:12px;background:linear-gradient(90deg,#fff,#fff7fb);line-height:1.6}
+    .surprise{display:block;width:100%;padding:12px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+    .hidden{opacity:0;transform:translateY(18px);transition:all .9s cubic-bezier(.2,.9,.28,1);background:#fff;padding:12px;border-radius:12px;box-shadow:0 8px 18px rgba(255,127,191,0.06);font-style:italic}
+    .hidden.show{opacity:1;transform:translateY(0)}
+    .audio-mini{position:fixed;right:16px;top:16px;background:rgba(255,255,255,0.96);padding:8px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.08);display:flex;gap:8px;align-items:center;z-index:60}
+    .heart{position:fixed;color:rgba(255,127,191,0.9);font-size:16px;pointer-events:none;opacity:0.9;transition:transform 6s linear, opacity 2s linear}
+    footer{text-align:center;color:#9b6e84;margin-top:16px;font-size:13px}
+    @media (max-width:980px){main{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)} .audio-mini{right:10px;top:10px}}
+    @media print{body{background:#fff} .audio-mini,.controls,.gallery img,.surprise{display:none!important} .hidden{display:block!important;opacity:1;transform:none;font-size:18px;background:transparent;box-shadow:none} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Special Day🤍🤍</h1>
+        <div class="subtitle">Muh. Rifa Abdil Manaf & Nabila Emly Mamesah</div>
+        <small style="color:#b07a97">Sejak 30 Oktober 2024 — 1 Tahun Bersama</small>
+      </div>
+      <div class="controls">
+        <button class="btn gold" id="saveBtn">Save</button>
+        <button class="btn" id="printBtn">Print Memory</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="left">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700;color:#6d4454">Sudah bersama selama</div>
+              <div style="color:#9b6e84;font-size:13px">Setiap detik perjalanan kita berharga</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;color:var(--gold)">1 Tahun</div>
+              <div style="font-size:12px;color:#9b6e84">30 Okt 2024 — sekarang</div>
+            </div>
+          </div>
+
+          <div class="timer" aria-hidden="false">
+            <div class="box"><div class="num" id="years">0</div><div class="lbl">tahun</div></div>
+            <div class="box"><div class="num" id="months">0</div><div class="lbl">bulan</div></div>
+            <div class="box"><div class="num" id="days">0</div><div class="lbl">hari</div></div>
+            <div class="box"><div class="num" id="hours">0</div><div class="lbl">jam</div></div>
+            <div class="box"><div class="num" id="minutes">0</div><div class="lbl">menit</div></div>
+            <div class="box"><div class="num" id="seconds">0</div><div class="lbl">detik</div></div>
+          </div>
+
+          <div class="gallery" id="gallery">
+            <img src="./images/photo1.jpg" alt="memori1">
+            <img src="./images/photo2.jpg" alt="memori2">
+            <img src="./images/photo3.jpg" alt="memori3">
+            <img src="./images/photo4.jpg" alt="memori4">
+          </div>
+
+          <div class="message">
+            <strong>Untuk Nabila tersayang 💐</strong>
+            <p style="margin:10px 0 0 0">
+              Terimakasih Untuk 1 tahun yang tidak mudah ini. banyak hal yang kita berdua hadapi banyak pertengkaran yang membuat kita ragu bahkan sampai saling benci. tapi semua itu ndk akan ada habisnya karna kita saling menyayangi saling suport, saling melengkapi, anti tetap sama ana biar ana banyk salahnya banyak kurangnya. ana mau kita selalu bersama biar banyak yang tidak suka dan banyak yang membuat kita ragu akan masing-masing.
+            </p>
+            <p style="margin-top:10px;font-weight:700">Terimakasih udh ada buat ana selalu — <em>Nabila Emley Mamesah 🤍🫂</em></p>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card-aside card">
+          <div class="label">Buka Surat Cinta</div>
+          <button class="surprise" id="openBtn">💌 Open My Heart</button>
+          <div class="hidden" id="letter">
+            Terimakasih Untuk 1 tahun yang tidak mudah ini. banyak hal yang kita berdua hadapi banyak pertengkaran yang membuat kita ragu bahkan sampai saling benci. tapi semua itu ndk akan ada habisnya karna kita saling menyayangi saling suport, saling melengkapi, anti tetap sama ana biar ana banyk salahnya banyak kurangnya. ana mau kita selalu bersama biar banyak yang tidak suka dan banyak yang membuat kita ragu akan masing-masing.
+            <div style="margin-top:12px;font-weight:700">— Nabila Emley Mamesah 🤍🫂</div>
+          </div>
+          <div style="margin-top:14px;font-size:13px;color:#7a5a6c">
+            • Pastikan <code>cinta-luar-biasa.mp3</code> berada di folder yang sama. <br>• Double-click gambar untuk mengganti URL.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>© 2024 Special Day — Muh. Rifa & Nabila</footer>
+  </div>
+
+  <!-- Audio files (local) -->
+  <audio id="mainAudio" src="./cinta-luar-biasa.mp3" loop preload="auto"></audio>
+
+  <div class="audio-mini" id="audioMini" aria-hidden="false">
+    <button id="playBtn">⏯️</button>
+    <div style="font-size:13px;color:#7b5164;font-weight:600">Cinta Luar Biasa — Andmesh</div>
+    <div class="progress"><i id="progressBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:6px"></i></div>
+  </div>
+
+  <script>
+    // Timer
+    const start = new Date("2024-10-30T00:00:00");
+    function updateTimer(){
+      const now = new Date();
+      let y = now.getFullYear() - start.getFullYear();
+      let m = now.getMonth() - start.getMonth();
+      let d = now.getDate() - start.getDate();
+      let hh = now.getHours() - start.getHours();
+      let mm = now.getMinutes() - start.getMinutes();
+      let ss = now.getSeconds() - start.getSeconds();
+      if (ss < 0){ ss += 60; mm -= 1; }
+      if (mm < 0){ mm += 60; hh -= 1; }
+      if (hh < 0){ hh += 24; d -= 1; }
+      if (d < 0){ const prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); m -= 1; }
+      if (m < 0){ m += 12; y -= 1; }
+      if (y < 0) y = 0;
+      document.getElementById('years').textContent = y;
+      document.getElementById('months').textContent = m;
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = hh;
+      document.getElementById('minutes').textContent = mm;
+      document.getElementById('seconds').textContent = ss;
+    }
+    setInterval(updateTimer,1000);
+    updateTimer();
+
+    // Gallery double click to change image URL
+    document.getElementById('gallery').addEventListener('dblclick',(e)=>{
+      if(e.target.tagName==='IMG'){
+        const url = prompt('Masukkan URL gambar baru:', e.target.src);
+        if(url) e.target.src = url;
+      }
+    });
+
+    // Surprise letter
+    const openBtn = document.getElementById('openBtn');
+    const letter = document.getElementById('letter');
+    openBtn.addEventListener('click', ()=>{
+      letter.classList.add('show');
+      // small soft audio if present (ignored if missing)
+      try{ const soft = new Audio('./soft.mp3'); soft.volume=0.6; soft.play().catch(()=>{}); } catch(e){}
+      openBtn.disabled=true; openBtn.textContent='💌 Opened';
+    });
+
+    // Audio controls & autoplay attempt
+    const mainAudio = document.getElementById('mainAudio');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+
+    function tryAutoplay(){
+      mainAudio.volume = 0.55;
+      mainAudio.play().then(()=>{ playBtn.textContent='⏸️'; }).catch(()=>{ playBtn.textContent='▶️'; });
+    }
+    window.addEventListener('load', tryAutoplay);
+
+    playBtn.addEventListener('click', ()=>{
+      if(mainAudio.paused){ mainAudio.play().then(()=>playBtn.textContent='⏸️').catch(()=>alert('Autoplay diblokir, klik area halaman lalu tekan tombol ini.')); }
+      else { mainAudio.pause(); playBtn.textContent='▶️'; }
+    });
+
+    mainAudio.addEventListener('timeupdate', ()=> {
+      if(mainAudio.duration && !isNaN(mainAudio.duration)){
+        const pct = (mainAudio.currentTime / mainAudio.duration) * 100;
+        progressBar.style.width = pct + '%';
+      }
+    });
+
+    // Heart spawner
+    function spawnHeart(){
+      const h = document.createElement('div'); h.className='heart'; h.textContent='❤';
+      h.style.left = (8 + Math.random()*84) + '%'; h.style.bottom='-40px'; h.style.fontSize = (12 + Math.random()*18)+'px';
+      document.body.appendChild(h);
+      requestAnimationFrame(()=>{ h.style.transform='translateY(-110vh) rotate('+ (Math.random()*80-40) +'deg)'; h.style.opacity=0; });
+      setTimeout(()=>h.remove(),7000);
+    }
+    setInterval(spawnHeart,700);
+
+    // Save page
+    document.getElementById('saveBtn').addEventListener('click', ()=>{
+      const doctype = '<!doctype html>\n'; const html = document.documentElement.outerHTML;
+      const blob = new Blob([doctype+html], {type:'text/html'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='special-day.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Print
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+  </script>
+</body>
+</html>
